@@ -470,3 +470,31 @@ a.contact-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); b
 /* Inline video clip */
 .clip { margin: 0; }
 .clip video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #000; border-radius: 16px; box-shadow: var(--shadow); }
+
+/* Resume */
+.cv { max-width: 860px; }
+.cv-section { margin-bottom: 44px; }
+.cv-section > h2 { font: 600 .9rem var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; margin: 0 0 20px; border-bottom: 1px solid var(--line); }
+.cv-entry { margin-bottom: 30px; }
+.cv-entry:last-child { margin-bottom: 0; }
+.cv-row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 20px; flex-wrap: wrap; }
+.cv-row h3 { font-size: 1.25rem; margin: 0; }
+.cv-row .where { font-weight: 600; font-size: .95rem; }
+.cv-row.sub { margin-top: 2px; color: var(--muted); }
+.cv-row.sub em { font-style: italic; color: var(--ink); }
+.cv-entry ul { margin: 10px 0 0; padding-left: 1.2em; }
+.cv-entry li { margin-bottom: 6px; }
+.cv-entry .see { margin: 10px 0 0; font-size: .95rem; }
+.cv-skills { display: grid; gap: 12px; margin: 0; }
+.cv-skills dt { font-weight: 600; }
+.cv-skills dd { margin: 0; color: var(--muted); }
+@media (min-width: 700px) { .cv-skills { grid-template-columns: 200px 1fr; gap: 12px 24px; } }
+.cv-contact { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 22px 0 0; padding: 0; color: var(--muted); font-size: .95rem; }
+.cv-contact b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+
+/* Publications */
+.pub { padding: 26px 28px; background: #fff; border: 1px solid var(--line); border-radius: 16px; max-width: 860px; }
+.pub .cite { font: 500 1.25rem/1.45 var(--font-display); margin: 0 0 10px; }
+.pub .authors { color: var(--muted); margin: 0 0 14px; }
+.pub .authors b { color: var(--ink); }
+.pub .status { display: inline-block; }
