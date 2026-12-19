@@ -513,3 +513,4 @@ pre.code .c { color: #8fa3b8; }
 .step-block .prose p:last-child { margin-bottom: 0; }
 @media (max-width: 860px) { .step-block { grid-template-columns: minmax(0, 1fr); } }
 .step-block table th, .step-block table td { padding: 9px 10px; font-size: .9rem; }
+.proj-cover.vid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #111; border-radius: 20px; box-shadow: var(--shadow); object-fit: cover; }
