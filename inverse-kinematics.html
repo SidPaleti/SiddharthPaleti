@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Robot Arm Inverse Kinematics | Siddharth Paleti</title>
+	<meta name="description" content="ME 456 group project: analytic inverse kinematics for a five-joint Arduino Braccio robot arm, checked against forward kinematics and servo limits, then used to stack five blocks into a tower.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap">
+	<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+	<a class="skip" href="#main">Skip to content</a>
+
+	<header class="site-header">
+		<nav class="container nav" aria-label="Main">
+			<a class="brand" href="index.html">Siddharth Paleti</a>
+			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+			</button>
+			<ul class="nav-links" id="nav-links">
+				<li><a href="index.html">Home</a></li>
+				<li><a href="research.html">Research</a></li>
+				<li><a href="publications.html">Publications</a></li>
+				<li><a href="projects.html" aria-current="page">Projects</a></li>
+				<li><a href="activities.html">Extracurriculars</a></li>
+				<li><a href="contact.html">Contact</a></li>
+				<li><a class="btn" href="Siddharth_Paleti-Resume.pdf" download>Resume</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main id="main">
+		<section class="proj-hero">
+			<div class="container proj-hero-grid">
+				<div>
+					<a class="crumb" href="projects.html">← All projects</a><br>
+					<span class="tag warm">MATLAB · Arduino · Robotics</span>
+					<h1>Robot Arm Inverse Kinematics</h1>
+					<p class="lede">Which joint angles put a robot arm's tool exactly where you want it, and which of them can the servos actually reach? I worked out the inverse kinematics for a five-joint arm, and our group used it to stack five blocks into a tower.</p>
+					<dl class="facts"><div><dt>Role</dt><dd>Inverse kinematics, robot setup</dd></div><div><dt>Course</dt><dd>ME 456 Introduction to Robotics</dd></div><div><dt>Tools</dt><dd>MATLAB, Arduino</dd></div><div><dt>Type</dt><dd>Group of three, Robot 8 (Arduino Braccio arm)</dd></div></dl>
+				</div>
+				<figure class="proj-cover"><button class="zoom" type="button"><img src="images/projects/inverse-kinematics/ik-solution-1.jpg" width="549" height="733" loading="lazy" alt="The orange robot arm posed with its gripper pointing straight up next to a finished tower of colored blocks" style="object-position: 50% 30%;"></button><figcaption>The arm next to the finished tower.</figcaption></figure>
+			</div>
+		</section>
+
+		<section class="section"><div class="container"><div class="case">
+			<div class="case-row"><h2>The Task</h2><div class="prose">
+				<p>Our group chose the task of picking blocks from the four corners and stacking them into a tower on the middle block. The robot is an Arduino Braccio arm with five joints and a gripper. To command it to a position, the arm has to be told x, y, z coordinates instead of joint angles.</p>
+				<p>So the task was to build the kinematics that let a program say where the gripper should go and have the arm get there: forward kinematics, to know where any set of joint angles puts the tool, and inverse kinematics, to go the other way. I worked on the inverse kinematics and the robot setup, and I helped with the Arduino program that ran it.</p>
+			</div></div>
+
+			<div class="case-row"><h2>Solution</h2><div class="case-body">
+
+				<div class="step-block">
+					<div class="prose">
+						<h3>1. Frames and calibration</h3>
+						<p>First, each joint got a coordinate frame: a workspace frame on the table, a base frame, and one frame per joint, with the link lengths L<sub>1</sub> to L<sub>5</sub> between them. L<sub>5</sub> is approximate, to where the grip sits on a block. The link lengths were measured and the servos calibrated to get each joint's zero offset and limits.</p>
+						<p>The servo command for a joint is <i>q</i> = <i>q</i><sub>zero</sub> + θ, so those offsets are what tie the math to the real arm.</p>
+						<div class="table-wrap">
+							<table>
+								<thead><tr><th>Joint</th><th>L (cm)</th><th>θ offset</th><th>θ min</th><th>θ max</th></tr></thead>
+								<tbody>
+									<tr><td>1</td><td>7.5</td><td>0</td><td>0</td><td>180</td></tr>
+									<tr><td>2</td><td>12.5</td><td>+10</td><td>15</td><td>165</td></tr>
+									<tr><td>3</td><td>12.5</td><td>+5</td><td>0</td><td>180</td></tr>
+									<tr><td>4</td><td>0</td><td>−5</td><td>0</td><td>180</td></tr>
+									<tr><td>5</td><td>19.5</td><td>0</td><td>0</td><td>180</td></tr>
+									<tr><td>6 (gripper)</td><td></td><td></td><td>10 (open)</td><td>73 (closed)</td></tr>
+								</tbody>
+							</table>
+						</div>
+						<p class="table-note">Calibration table. Angles in degrees.</p>
+					</div>
+					<figure>
+						<button class="zoom" type="button"><img src="images/projects/inverse-kinematics/ik-frames.jpg" width="576" height="771" loading="lazy" alt="Photo of the upright orange robot arm with colored coordinate frames drawn on each joint, labeled workspace, base, and frames 1 through 5, and link lengths L1 to L5"></button>
+						<figcaption><b>Defined frames.</b> Workspace, base, and one frame per joint.</figcaption>
+					</figure>
+				</div>
+
+				<div class="step-block">
+					<div class="prose">
+						<h3>2. Forward kinematics</h3>
+						<p>The forward kinematics multiply a rotation and a translation along z for each joint, from the workspace to frame 5. That gives the tool position for any set of joint angles:</p>
+						<p style="line-height:1.9;"><i>x</i> = <i>x</i><sub>B</sub> + c<sub>1</sub>[L<sub>2</sub>s<sub>2</sub> + L<sub>3</sub>s<sub>23</sub> + (L<sub>4</sub> + L<sub>5</sub>)s<sub>234</sub>]<br>
+						<i>y</i> = <i>y</i><sub>B</sub> + s<sub>1</sub>[L<sub>2</sub>s<sub>2</sub> + L<sub>3</sub>s<sub>23</sub> + (L<sub>4</sub> + L<sub>5</sub>)s<sub>234</sub>]<br>
+						<i>z</i> = <i>z</i><sub>B</sub> + L<sub>1</sub> + L<sub>2</sub>c<sub>2</sub> + L<sub>3</sub>c<sub>23</sub> + (L<sub>4</sub> + L<sub>5</sub>)c<sub>234</sub></p>
+						<p>Here c<sub>i</sub> = cos θ<sub>i</sub>, s<sub>i</sub> = sin θ<sub>i</sub>, and subscripts like 234 mean the sum of those angles. The orientation is R = R<sub>z</sub>(θ<sub>1</sub>) R<sub>y</sub>(θ<sub>2</sub> + θ<sub>3</sub> + θ<sub>4</sub>) R<sub>z</sub>(θ<sub>5</sub>). The forward kinematics are also how every inverse kinematics answer gets checked.</p>
+					</div>
+					<figure>
+						<button class="zoom" type="button"><img src="images/projects/inverse-kinematics/ik-transforms.png" width="660" height="1001" loading="lazy" alt="Handwritten homogeneous transformation matrices from the workspace to the base and from each frame to the next, ending with the product from workspace to frame 5"></button>
+						<figcaption><b>The transformations,</b> workspace to base through frame 4 to frame 5.</figcaption>
+					</figure>
+				</div>
+
+				<div class="step-block full">
+					<div class="prose">
+						<h3>3. Inverse kinematics</h3>
+						<p>I solved the inverse kinematics analytically. Because the tool direction is fixed, the wrist sits a known distance below the tool origin, so what remains is a planar two-link arm reaching the wrist. With ρ = √(x² + y²) and β′ = θ<sub>2</sub> + θ<sub>3</sub> + θ<sub>4</sub>, the wrist is at</p>
+						<p style="line-height:1.9;">ρ<sub>w</sub> = ρ − (L<sub>4</sub> + L<sub>5</sub>) sin β′<br>
+						z<sub>w</sub> = z − L<sub>1</sub> − (L<sub>4</sub> + L<sub>5</sub>) cos β′</p>
+						<p>and the base angle is α = atan2(y, x). The law of cosines on the two-link arm gives</p>
+						<p style="line-height:1.9;">cos θ<sub>3</sub> = (ρ<sub>w</sub>² + z<sub>w</sub>² − L<sub>2</sub>² − L<sub>3</sub>²) / (2 L<sub>2</sub> L<sub>3</sub>)<br>
+						θ<sub>2</sub> = atan2(ρ<sub>w</sub>, z<sub>w</sub>) − atan2(L<sub>3</sub> sin θ<sub>3</sub>, L<sub>2</sub> + L<sub>3</sub> cos θ<sub>3</sub>)<br>
+						θ<sub>4</sub> = β′ − θ<sub>2</sub> − θ<sub>3</sub></p>
+						<p>Each sign of θ<sub>3</sub> is one elbow shape. Turning the base 180° and reversing every pitch joint reaches the same point from behind, so there are four candidates. A candidate is only usable if all five servo commands stay inside the joint limits, so each one is checked against the calibrated limits, and I put each one back through the forward kinematics to check it.</p>
+					</div>
+									</div>
+
+				<div class="step-block full">
+					<div class="figs c2" style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 640px;">
+						<figure>
+							<button class="zoom" type="button"><img src="images/projects/inverse-kinematics/ik-solution-1.jpg" width="549" height="733" loading="lazy" alt="The robot arm with its gripper pointing straight up, the shoulder leaning back and the elbow bent forward, next to a finished tower of colored blocks"></button>
+							<figcaption><b>Elbow shape 1.</b> Shoulder leans back, elbow bends forward.</figcaption>
+						</figure>
+						<figure>
+							<button class="zoom" type="button"><img src="images/projects/inverse-kinematics/ik-solution-3.jpg" width="549" height="733" loading="lazy" alt="The robot arm with its gripper pointing straight up, the shoulder leaning forward and the elbow bent back"></button>
+							<figcaption><b>Elbow shape 2.</b> Shoulder leans forward, elbow bends back.</figcaption>
+						</figure>
+					</div>
+				</div>
+
+				<div class="step-block full">
+					<div>
+						<h3>The MATLAB solver</h3>
+<pre class="code" aria-label="MATLAB code for the analytic inverse kinematics"><span class="c">% robot data (cm, deg)</span>
+L1 = 7.5;  L2 = 12.5;  L3 = 12.5;  L4 = 0;  L5 = 19.5;
+qZero = [90 100 95 85 90];       <span class="c">% servo command for theta = 0</span>
+qMin  = [0  15   0  0  0];       <span class="c">% servo limits</span>
+qMax  = [180 165 180 180 180];
+
+<span class="c">% desired pose</span>
+x = ...;  y = ...;  z = ...;     <span class="c">% cm</span>
+beta = ...;                      <span class="c">% theta2+theta3+theta4</span>
+roll = ...;                      <span class="c">% theta5</span>
+
+<span class="c">% analytic solution</span>
+alpha = atan2d(y, x);            <span class="c">% base angle</span>
+rho   = hypot(x, y);
+rw = rho - (L4 + L5)*sind(beta);       <span class="c">% wrist centre, horizontal distance</span>
+zw = z - L1 - (L4 + L5)*cosd(beta);    <span class="c">% wrist centre, height above shoulder</span>
+D  = (rw^2 + zw^2 - L2^2 - L3^2) / (2*L2*L3);
+
+wrap = @(a) mod(a + 180, 360) - 180;
+for s = [+1 -1]                  <span class="c">% two elbow configurations</span>
+    t3 = s*acosd(D);
+    t2 = atan2d(rw, zw) - atan2d(L3*sind(t3), L2 + L3*cosd(t3));
+    t4 = beta - t2 - t3;
+    sol(end+1,:) = wrap([alpha,       t2,  t3,  t4, roll      ]);
+    sol(end+1,:) = wrap([alpha + 180, -t2, -t3, -t4, roll + 180]);
+end</pre>
+					</div>
+				</div>
+
+				<div class="step-block full">
+					<div class="prose">
+						<h3>4. The program that builds the tower</h3>
+						<p>With the inverse kinematics working, we built a program that follows a list of x, y, z coordinates, solves the inverse kinematics one position at a time, moves the arm there, and opens or closes the grip. After each block the arm goes back to the home position, where it points straight up, moves to the tower, and presses the block onto the top. For some blocks we added an extra position to pre-align the gripper, since the blocks closer to the robot were picked up at a steep angle and the farther ones with the wrist at a flatter angle.</p>
+					</div>
+				</div>
+
+			</div></div>
+
+			<div class="case-row"><h2>Results</h2><div class="case-body">
+				<div class="prose">
+					<p>The solver worked: every solution put back through the forward kinematics landed on its target to within 10<sup>−14</sup> cm, and after rounding to the whole-degree commands the robot takes, the tool was still within 0.05 cm. The solutions with the base turned around needed servo commands outside 0 to 180°, so only the two elbow shapes with the base facing the target could actually be used.</p>
+					<p>On the real robot we were able to stack all five blocks. The blocks were flimsy and tipped easily, so instead of dropping them the arm comes straight down from the home position and gently presses each one onto the tower.</p>
+				</div>
+				<div class="prose">
+					<h3>What didn't match</h3>
+					<p>The inverse kinematics didn't always match where the robot actually went. The angles were correct on paper, but the gripper would land slightly off a block, most likely because the code assumes each servo is perfectly zeroed and turns exactly the angle it is given. The base also started to tip when the arm reached the far corners, so we added a wooden block base. To fix the remaining misalignments, we used the inverse kinematics to find approximate positions, then adjusted each one by hand and saved it in the code. If we did it again, we would build the base and calibrate the servos first. Most of our issues came from the physical setup, not the math.</p>
+				</div>
+				<figure class="clip" style="margin: 0; max-width: 860px;">
+					<video controls muted loop playsinline preload="metadata" poster="videos/inverse-kinematics-tower-poster.jpg" width="1280" height="720" aria-label="The robot arm picking blocks from the four corners and stacking them into a tower, shown at 4x speed" style="aspect-ratio: 16 / 9;">
+						<source src="videos/inverse-kinematics-tower.mp4" type="video/mp4">
+						Your browser can't play this video.
+					</video>
+					<figcaption><b>Stacking five blocks.</b> The arm picks each block, returns to the home position, and presses the block onto the tower. Shown at 4x speed.</figcaption>
+				</figure>
+			</div></div>
+		</div></div></section>
+
+		<section class="section"><div class="container"><div class="pager"><a class="pn prev" href="projects.html"><span>←</span><b>All projects</b></a><a class="pn next" href="warehouse-robot.html"><span>Next →</span><b>Simulated Warehouse Robot</b></a></div></div></section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container">
+			<div class="contact-grid">
+				<div>
+					<h2>Questions about this project?</h2>
+					<p>I'm happy to talk through the kinematics, the calibration, or how the tower got built.</p>
+					<div class="btn-row"><a class="btn" href="mailto:sid.paleti@gmail.com">Email me</a></div>
+				</div>
+				<ul class="contact-list">
+					<li><span>Email</span><a href="mailto:sid.paleti@gmail.com">sid.paleti@gmail.com</a></li>
+					<li><span>Phone</span><a href="tel:+12248643930">(224) 864-3930</a></li>
+					<li><span>Location</span>Hawthorn Woods, IL</li>
+					<li><span>Elsewhere</span><a href="https://www.linkedin.com/in/siddharth-paleti-7998622a8/">LinkedIn</a> · <a href="Siddharth_Paleti-Resume.pdf" download>Resume</a></li>
+				</ul>
+			</div>
+			<p class="footer-note">&copy; 2026 Siddharth Paleti</p>
+		</div>
+	</footer>
+
+	<script src="assets/js/site.js"></script>
+</body>
+</html>

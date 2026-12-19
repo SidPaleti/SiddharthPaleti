@@ -498,3 +498,18 @@ a.contact-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); b
 .pub .authors { color: var(--muted); margin: 0 0 14px; }
 .pub .authors b { color: var(--ink); }
 .pub .status { display: inline-block; }
+
+/* Code excerpts */
+pre.code { margin: 0; padding: 18px 20px; background: #16202c; color: #e8edf3; border-radius: 14px; overflow-x: auto; font: .84rem/1.6 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; }
+pre.code .c { color: #8fa3b8; }
+
+/* Case-study body with inline figures */
+.case-body { display: grid; gap: 40px; min-width: 0; }
+.case-body > * { min-width: 0; }
+.case-body h3 { font-size: 1.2rem; margin: 0 0 10px; }
+.step-block { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: start; }
+.step-block.full { grid-template-columns: minmax(0, 1fr); }
+.step-block > * { min-width: 0; }
+.step-block .prose p:last-child { margin-bottom: 0; }
+@media (max-width: 860px) { .step-block { grid-template-columns: minmax(0, 1fr); } }
+.step-block table th, .step-block table td { padding: 9px 10px; font-size: .9rem; }
