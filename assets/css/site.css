@@ -516,3 +516,6 @@ pre.code .c { color: #8fa3b8; }
 .proj-cover.vid { min-width: 0; max-width: 100%; }
 .proj-cover.vid .vid-frame { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #111; border-radius: 20px; box-shadow: var(--shadow); }
 .proj-cover.vid video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: 100%; object-fit: contain; }
+.card { cursor: pointer; }
+.card:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.card:hover h3 a.plain { color: var(--accent-dark); }
